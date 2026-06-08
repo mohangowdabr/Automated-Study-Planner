@@ -1,0 +1,273 @@
+/* ============================================
+   TIMER — Pomodoro Timer
+   ============================================ */
+
+/* ── Timer Container ── */
+.timer-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
+}
+
+/* ── Timer Ring ── */
+.timer-ring-wrapper {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+.timer-ring-svg {
+  width: 280px;
+  height: 280px;
+  transform: rotate(-90deg);
+}
+
+.timer-ring-track {
+  fill: none;
+  stroke: var(--bg-surface);
+  stroke-width: 8;
+}
+
+.timer-ring-progress {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+  filter: drop-shadow(0 0 6px var(--accent-indigo-glow));
+}
+
+.timer-ring-progress.focus {
+  stroke: url(#timerGradientFocus);
+}
+
+.timer-ring-progress.break {
+  stroke: url(#timerGradientBreak);
+}
+
+.timer-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-time {
+  font-size: 3.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.timer-phase {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  margin-top: var(--space-2);
+}
+
+.timer-phase.focus {
+  color: var(--accent-indigo-light);
+}
+
+.timer-phase.break {
+  color: var(--accent-emerald-light);
+}
+
+/* ── Timer Session Dots ── */
+.timer-sessions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.timer-session-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 2px solid var(--border-medium);
+  transition: all var(--transition-base);
+}
+
+.timer-session-dot.completed {
+  background: var(--accent-indigo);
+  border-color: var(--accent-indigo);
+  box-shadow: 0 0 8px var(--accent-indigo-glow);
+}
+
+.timer-session-dot.current {
+  border-color: var(--accent-indigo);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* ── Timer Controls ── */
+.timer-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.timer-btn-main {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px var(--accent-indigo-glow);
+  transition: all var(--transition-base);
+}
+
+.timer-btn-main:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 28px var(--accent-indigo-glow);
+}
+
+.timer-btn-main:active {
+  transform: scale(0.98);
+}
+
+.timer-btn-main svg {
+  width: 28px;
+  height: 28px;
+}
+
+.timer-btn-secondary {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.timer-btn-secondary:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.timer-btn-secondary svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Timer Topic ── */
+.timer-topic {
+  text-align: center;
+}
+
+.timer-topic-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-2);
+}
+
+.timer-topic-name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.timer-topic-subject {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  margin-top: var(--space-1);
+}
+
+/* ── Timer Settings ── */
+.timer-settings {
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  backdrop-filter: var(--glass-blur);
+}
+
+.timer-setting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.timer-setting-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  font-weight: var(--font-weight-semibold);
+}
+
+.timer-setting-value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.timer-setting-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-md);
+  transition: all var(--transition-fast);
+}
+
+.timer-setting-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.timer-setting-num {
+  min-width: 32px;
+  text-align: center;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-md);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .timer-ring-wrapper {
+    width: 240px;
+    height: 240px;
+  }
+
+  .timer-ring-svg {
+    width: 240px;
+    height: 240px;
+  }
+
+  .timer-time {
+    font-size: 2.75rem;
+  }
+
+  .timer-settings {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
