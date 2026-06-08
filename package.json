@@ -1,0 +1,14 @@
+{
+  "name": "automated-study-planner",
+  "version": "1.0.0",
+  "description": "StudyFlow — An intelligent automated study planner with auto-scheduling, Pomodoro timer, and spaced repetition.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
